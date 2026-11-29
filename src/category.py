@@ -1,11 +1,7 @@
-from itertools import product
+# from itertools import product
 
 
 class Category:
-    name: str
-    description: str
-    products: list
-
     product_count = 0
     category_count = 0
 
@@ -22,7 +18,7 @@ class Category:
 
     @property
     def products(self):
-        return  "".join(
+        return "".join(
             f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
             for product in self.__products
         )

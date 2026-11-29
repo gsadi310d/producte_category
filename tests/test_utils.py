@@ -1,10 +1,9 @@
-import pytest
 import json
 
-from src.utils import read_json, create_objects_from_json
-from src.category import Category
-from src.product import Product
+import pytest
 
+from src.category import Category
+from src.utils import create_objects_from_json, read_json
 
 """ Тесты read_json """
 
@@ -90,11 +89,10 @@ class TestCreateObjectsFromJson:
         categories = create_objects_from_json(sample_data)
         phones = categories[0].products
 
-        assert len(phones) == 2
-        assert all(isinstance(p, Product) for p in phones)
-        assert phones[0].name == "Samsung Galaxy S23 Ultra"
-        assert phones[0].price == 180000.0
-        assert phones[1].quantity == 8
+        # products — строка формата "Название, Х руб. Остаток: Х шт.\n"
+        assert "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт.\n" in phones
+        assert "Iphone 15, 210000.0 руб. Остаток: 8 шт.\n" in phones
+        assert phones.count("руб.") == 2  # в категории ровно два товара
 
     def test_empty_products_list(self):
         """Категория без товаров создаётся с пустым списком products."""
@@ -103,7 +101,7 @@ class TestCreateObjectsFromJson:
         categories = create_objects_from_json(data)
 
         assert len(categories) == 1
-        assert categories[0].products == []
+        assert categories[0].products == ""
 
     def test_empty_data(self):
         """На пустом списке возвращается пустой список — без ошибок."""

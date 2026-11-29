@@ -2,11 +2,6 @@ from __future__ import annotations
 
 
 class Product:
-    name: str
-    description: str
-    price: float
-    quantity: list
-
     def __init__(self, name, description, price, quantity=None):
         self.name = name
         self.description = description
@@ -14,7 +9,7 @@ class Product:
         self.quantity = quantity if quantity else []
 
     @classmethod
-    def new_product(cls, data: dict, products: list | None = None) -> "Product":
+    def new_product(cls, data: dict, products: "list[Product] | None" = None) -> "Product":
         if products:
             for product in products:
                 if product.name == data["name"]:
@@ -27,7 +22,7 @@ class Product:
             name=data["name"],
             description=data["description"],
             price=data["price"],
-            quantity=["quantity"],
+            quantity=data["quantity"],
         )
 
     @property
@@ -39,4 +34,12 @@ class Product:
         if new_price <= 0:
             print("Цена не должна быть нулевая или отрицательная")
             return
+        if new_price < self.__price:
+            answer = input(
+                f"Вы понижаете цену с {self.__price} до {new_price}. "
+                "Подтвердить изменение? (y/n): "
+            ).strip().lower()
+            if answer != "y":
+                print("Действие отменено, цена не изменена")
+                return
         self.__price = new_price
