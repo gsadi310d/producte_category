@@ -29,7 +29,6 @@ if __name__ == "__main__":
         [product1, product2, product3]
     )
 
-
     print("\nРабота итератора")
     iterator = ProductIterator(category1)
 

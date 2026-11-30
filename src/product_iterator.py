@@ -1,9 +1,9 @@
 class ProductIterator:
     def __init__(self, category_object):
         self.category = category_object
+        self.index = 0
 
     def __iter__(self):
-        self.index = 0
         return self
 
     def __next__(self):
@@ -13,4 +13,3 @@ class ProductIterator:
             return product
         else:
             raise StopIteration
-
