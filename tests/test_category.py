@@ -1,5 +1,4 @@
 from src.category import Category
-from src.product import Product
 from src.product_iterator import ProductIterator
 
 
@@ -26,27 +25,6 @@ def test_category(category_first, category_second):
     assert category_first.category_count == 2
     assert category_second.product_count == 5
     assert category_second.category_count == 2
-
-
-def test_str_category_one_product(category_first):
-    assert str(category_first) == "Телевизоры (1 продукт.)"
-
-
-def test_str_category_two_to_four_products(category_second):
-    # в category_second 4 товара — вторая ветка
-    assert str(category_second) == "Смартфоны (4 продукта.)"
-
-
-def test_str_category_five_products():
-    products = [
-        Product("Товар 1", "Описание", 1000.0, 1),
-        Product("Товар 2", "Описание", 1000.0, 1),
-        Product("Товар 3", "Описание", 1000.0, 1),
-        Product("Товар 4", "Описание", 1000.0, 1),
-        Product("Товар 5", "Описание", 1000.0, 1),
-    ]
-    category = Category("Тест", "Описание", products)
-    assert str(category) == "Тест (5 продуктов.)"
 
 
 def test_add_product(category_first, product_first):

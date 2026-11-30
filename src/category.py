@@ -13,12 +13,13 @@ class Category:
         Category.category_count += 1
 
     def __str__(self):
-        if len(self.__products) == 1:
-            return f"{self.name} ({len(self.__products)} продукт.)"
-        elif 2 <= len(self.__products) <= 4:
-            return f"{self.name} ({len(self.__products)} продукта.)"
-        else:
-            return f"{self.name} ({len(self.__products)} продуктов.)"
+        iterator = ProductIterator(self)
+        total_quantity = 0
+
+        for product in iterator:
+            total_quantity += product.quantity
+
+        return f"{self.name}, количество продуктов: {total_quantity} шт."
 
     def __iter__(self):
         return ProductIterator(self)
