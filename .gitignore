@@ -4,8 +4,8 @@ __pycache__/
 *.pyo
 .pytest_cache/
 .mypy_cache/
-.coverage
-htmlcov/
+#.coverage
+#htmlcov/
 dist/
 build/
 *.egg-info/

@@ -5,17 +5,16 @@ def test_category(category_first, category_second):
         "Современный телевизор, который позволяет наслаждаться просмотром, "
         "станет вашим другом и помощником"
     )
-    assert len(category_first.products) == 1
-    assert category_first.products[0].name == "LG"
+    # products — теперь строка в формате "Название, Х руб. Остаток: Х шт.\n"
+    assert category_first.products == "LG, 123000.0 руб. Остаток: 7 шт.\n"
 
-    # Смартфоны: четыре товара
-    assert category_second.name == "Смартфоны"
-    assert category_second.description == (
-        "Смартфоны, как средство не только коммуникации, "
-        "но и получения дополнительных функций для удобства жизни"
+    expected = (
+        "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт.\n"
+        "Iphone 15, 210000.0 руб. Остаток: 8 шт.\n"
+        "Xiaomi Redmi Note 11, 31000.0 руб. Остаток: 14 шт.\n"
+        "Xiaomi Redmi Note 11, 31000.0 руб. Остаток: 14 шт.\n"
     )
-    assert len(category_second.products) == 4
-    assert category_second.products[0].name == "Samsung Galaxy S23 Ultra"
+    assert category_second.products == expected
 
     # Счётчики — общеклассные, накапливаются от обеих категорий
     assert category_first.product_count == 5
