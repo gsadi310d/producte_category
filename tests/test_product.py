@@ -50,3 +50,21 @@ def test_new_product_merges_duplicate(product_first):
     assert result is product_first
     assert product_first.quantity == 8  # 5 + 3
     assert product_first.price == 190000.0  # из двух цен выбрана более высокая
+
+
+def test_price_setter_rejects_non_positive(product_first, capsys):
+    # пробуем присвоить некорректную цену
+    product_first.price = 0
+
+    captured = capsys.readouterr()
+    assert "Цена не должна быть нулевая или отрицательная" in captured.out
+    # цена осталась прежней
+    assert product_first.price == 180000.0
+
+
+def test_price_setter_rejects_negative(product_first, capsys):
+    product_first.price = -100
+
+    captured = capsys.readouterr()
+    assert "Цена не должна быть нулевая или отрицательная" in captured.out
+    assert product_first.price == 180000.0

@@ -1,4 +1,4 @@
-# from itertools import product
+from src.product_iterator import ProductIterator
 
 
 class Category:
@@ -12,6 +12,18 @@ class Category:
         Category.product_count += len(products) if products else 0
         Category.category_count += 1
 
+    def __str__(self):
+        iterator = ProductIterator(self)
+        total_quantity = 0
+
+        for product in iterator:
+            total_quantity += product.quantity
+
+        return f"{self.name}, количество продуктов: {total_quantity} шт."
+
+    def __iter__(self):
+        return ProductIterator(self)
+
     def add_product(self, product):
         self.__products.append(product)
         Category.product_count += 1
@@ -19,6 +31,10 @@ class Category:
     @property
     def products(self):
         return "".join(
-            f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
+            str(product) + "\n"
             for product in self.__products
         )
+
+    @property
+    def products_list(self):
+        return self.__products.copy()

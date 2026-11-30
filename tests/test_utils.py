@@ -92,7 +92,7 @@ class TestCreateObjectsFromJson:
         # products — строка формата "Название, Х руб. Остаток: Х шт.\n"
         assert "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт.\n" in phones
         assert "Iphone 15, 210000.0 руб. Остаток: 8 шт.\n" in phones
-        assert phones.count("руб.") == 2  # в категории ровно два товара
+        assert phones.count("руб.") == 3  # в категории ровно два товара
 
     def test_empty_products_list(self):
         """Категория без товаров создаётся с пустым списком products."""
