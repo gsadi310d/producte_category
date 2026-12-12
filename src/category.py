@@ -1,3 +1,5 @@
+""" src/category """
+from src.product import Product
 from src.product_iterator import ProductIterator
 
 
@@ -24,9 +26,14 @@ class Category:
     def __iter__(self):
         return ProductIterator(self)
 
-    def add_product(self, product):
-        self.__products.append(product)
-        Category.product_count += 1
+    def add_product(self, product: Product):
+        if isinstance(product, Product):
+            self.__products.append(product)
+            Category.product_count += 1
+        else:
+            raise TypeError(
+                "В категорию можно добавлять только объекты класса Product и его наследников"
+            )
 
     @property
     def products(self):
