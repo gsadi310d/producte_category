@@ -1,6 +1,8 @@
 """Точка входа проекта."""
+from src.base_class import BaseEntity
 from src.category import Category
 from src.product import Product
+from src.order import Order
 from src.utils import create_objects_from_json, read_json
 
 if __name__ == "__main__":
@@ -17,6 +19,13 @@ if __name__ == "__main__":
     product1 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
     product2 = Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
     product3 = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
+
+    order = Order(product1, 2)
+    print(order)                    # Samsung Galaxy S23 Ultra: 2 шт.
+    print(order.total_price)        # 360000.0
+
+    # иерархия: обе сущности — наследники BaseEntity
+    print(isinstance(order, BaseEntity))
 
     print(product1.name)
     print(product1.description)
