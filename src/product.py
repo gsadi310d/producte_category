@@ -1,3 +1,4 @@
+""" src/producte """
 from __future__ import annotations
 
 
@@ -6,13 +7,16 @@ class Product:
         self.name = name
         self.description = description
         self.__price = price
-        self.quantity = quantity if quantity else []
+        self.quantity = quantity if quantity is not None else 0
 
     def __str__(self):
         return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."
 
     def __add__(self, other):
+        if type(other) is not type(self):
+            raise TypeError("Складывать можно только товары одного класса")
         return self.quantity * self.__price + other.quantity * other.__price
+
 
     @classmethod
     def new_product(cls, data: dict, products: "list[Product] | None" = None) -> "Product":
@@ -49,3 +53,22 @@ class Product:
                 print("Действие отменено, цена не изменена")
                 return
         self.__price = new_price
+
+
+class Smartphone(Product):
+
+    def __init__(self, name, description, price, quantity, efficiency, model, memory, color,):
+        super().__init__(name, description, price, quantity)
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
+
+
+class LawnGrass(Product):
+
+    def __init__(self, name, description, price, quantity, country, germination_period, color,):
+        super().__init__(name, description, price, quantity)
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color
