@@ -1,11 +1,11 @@
 """ src/producte """
 from __future__ import annotations
 
-from src.base_class import BaseProducte
+from src.base_class import BaseProduct
 from src.print_mixin import PrintMixin
 
 
-class Product(BaseProducte, PrintMixin):
+class Product(BaseProduct, PrintMixin):
     def __init__(
             self,
             name: str,
