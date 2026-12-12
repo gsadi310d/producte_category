@@ -1,7 +1,7 @@
 """ src/category """
+from src.base_class import BaseEntity
 from src.product import Product
 from src.product_iterator import ProductIterator
-from src.base_class import BaseEntity
 
 
 class Category(BaseEntity):

@@ -7,7 +7,7 @@ class BaseProducte(ABC):
     @classmethod
     @abstractmethod
     def new_product(cls, *args, **kwargs):
-        pass
+        """Создаёт объект товара из словаря данных (реализуют наследники)."""
 
 
 class BaseEntity(ABC):
@@ -16,4 +16,3 @@ class BaseEntity(ABC):
     @abstractmethod
     def total_quantity(self) -> int:
         """Общее количество товара в сущности (реализуют наследники)."""
-        pass

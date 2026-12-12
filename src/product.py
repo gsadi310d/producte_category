@@ -1,11 +1,19 @@
 """ src/producte """
 from __future__ import annotations
+
 from src.base_class import BaseProducte
 from src.print_mixin import PrintMixin
 
 
 class Product(BaseProducte, PrintMixin):
-    def __init__(self, name, description, price, quantity=None):
+    def __init__(
+            self,
+            name: str,
+            description: str,
+            price: float,
+            quantity: int = 0,
+    ) -> None:
+
         self.name = name
         self.description = description
         self.__price = price
@@ -38,11 +46,11 @@ class Product(BaseProducte, PrintMixin):
         )
 
     @property
-    def price(self):
+    def price(self) -> float:
         return self.__price
 
     @price.setter
-    def price(self, new_price):
+    def price(self, new_price: float) -> None:
         if new_price <= 0:
             print("Цена не должна быть нулевая или отрицательная")
             return
