@@ -1,6 +1,6 @@
 """ src/category """
-from src.product_iterator import ProductIterator
 from src.product import Product
+from src.product_iterator import ProductIterator
 
 
 class Category:

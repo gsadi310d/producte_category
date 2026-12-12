@@ -1,3 +1,5 @@
+import pytest
+
 from src.category import Category
 from src.product_iterator import ProductIterator
 
@@ -50,3 +52,28 @@ def test_category_iter(category_second):
     assert len(products) == 4
     assert products[0].name == "Samsung Galaxy S23 Ultra"
     assert products[-1].name == "Xiaomi Redmi Note 11"
+
+
+def test_add_product_rejects_non_product(category_first):
+    before = Category.product_count
+
+    with pytest.raises(TypeError):
+        category_first.add_product("строка вместо товара")
+
+    # объект не добавился и счётчик не сдвинулся
+    assert Category.product_count == before
+
+
+def test_category_str(category_first, category_second):
+    assert str(category_first) == "Телевизоры, количество продуктов: 7 шт."
+    assert str(category_second) == (
+        "Смартфоны, количество продуктов: 41 шт."
+    )
+
+
+def test_products_list_returns_copy(category_first):
+    products_list = category_first.products_list
+    products_list.append("мусор")
+
+    # внутренний список категории не пострадал
+    assert "мусор" not in [p.name for p in category_first.products_list]

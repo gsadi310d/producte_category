@@ -1,7 +1,6 @@
 """Точка входа проекта."""
 from src.category import Category
-from src.product import Smartphone, LawnGrass
-from src.product_iterator import ProductIterator
+from src.product import LawnGrass, Smartphone
 from src.utils import create_objects_from_json, read_json
 
 if __name__ == "__main__":
@@ -11,8 +10,9 @@ if __name__ == "__main__":
     print(list_json)
     list_category = create_objects_from_json(list_json)
     print()
-    print(list_category[0].name)
-    print(list_category[0].products)
+    for category in list_category:
+        print(category.name)
+        print(category.products)
 
     smartphone1 = Smartphone("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера",
                              180000.0, 5, 95.5, "S23 Ultra", 256, "Серый")
@@ -79,8 +79,8 @@ if __name__ == "__main__":
         invalid_sum = smartphone1 + grass1
     except TypeError:
         print("Возникла ошибка TypeError при попытке сложения")
-    else:
-        print("Не возникла ошибка TypeError при попытке сложения")
+    # else:
+    #     print("Не возникла ошибка TypeError при попытке сложения")
 
     category_smartphones = Category("Смартфоны", "Высокотехнологичные смартфоны",
                                     [smartphone1, smartphone2])
@@ -94,8 +94,8 @@ if __name__ == "__main__":
     print(Category.product_count)
 
     try:
-        category_smartphones.add_product("Not a product")
+        category_smartphones.add_product("Not a product")  # type: ignore[arg-type]
     except TypeError:
         print("Возникла ошибка TypeError при добавлении не продукта")
-    else:
-        print("Не возникла ошибка TypeError при добавлении не продукта")
+    # else:
+    #     print("Не возникла ошибка TypeError при добавлении не продукта")

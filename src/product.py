@@ -17,7 +17,6 @@ class Product:
             raise TypeError("Складывать можно только товары одного класса")
         return self.quantity * self.__price + other.quantity * other.__price
 
-
     @classmethod
     def new_product(cls, data: dict, products: "list[Product] | None" = None) -> "Product":
         if products:
