@@ -77,3 +77,13 @@ def test_products_list_returns_copy(category_first):
 
     # внутренний список категории не пострадал
     assert "мусор" not in [p.name for p in category_first.products_list]
+
+
+def test_iterator_full_pass(category_first):
+    products = list(category_first)
+    assert products == category_first.products_list
+
+
+def test_iterator_iter_returns_self(category_second):
+    iterator = iter(category_second)
+    assert iter(iterator) is iterator

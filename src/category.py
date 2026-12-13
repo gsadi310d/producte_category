@@ -1,9 +1,10 @@
 """ src/category """
+from src.base_class import BaseEntity
 from src.product import Product
 from src.product_iterator import ProductIterator
 
 
-class Category:
+class Category(BaseEntity):
     product_count = 0
     category_count = 0
 
@@ -14,17 +15,24 @@ class Category:
         Category.product_count += len(products) if products else 0
         Category.category_count += 1
 
-    def __str__(self):
-        iterator = ProductIterator(self)
-        total_quantity = 0
+    # def __str__(self):
+    #     iterator = ProductIterator(self)
+    #     total_quantity = 0
+    #
+    #     for product in iterator:
+    #         total_quantity += product.quantity
+    #
+    #     return f"{self.name}, количество продуктов: {total_quantity} шт."
 
-        for product in iterator:
-            total_quantity += product.quantity
-
-        return f"{self.name}, количество продуктов: {total_quantity} шт."
+    def __str__(self) -> str:
+        return f"{self.name}, количество продуктов: {self.total_quantity()} шт."
 
     def __iter__(self):
         return ProductIterator(self)
+
+    def total_quantity(self) -> int:
+        """Суммарное количество товаров в категории."""
+        return sum(product.quantity for product in self.__products)
 
     def add_product(self, product: Product):
         if isinstance(product, Product):
