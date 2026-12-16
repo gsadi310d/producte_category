@@ -11,14 +11,14 @@ class Product(BaseProduct, PrintMixin):
             name: str,
             description: str,
             price: float,
-            quantity: int = 0,
+            quantity: int,
     ) -> None:
 
         self.name = name
         self.description = description
         self.__price = price
         if quantity > 0:
-            self.quantity = quantity if quantity is not None else 0
+            self.quantity = quantity
         else:
             raise ValueError("Товар с нулевым количеством не может быть добавлен")
         super().__init__()

@@ -1,8 +1,8 @@
 """ src/category """
 from src.base_class import BaseEntity
+from src.exceptions import ZeroQuantityProduct
 from src.product import Product
 from src.product_iterator import ProductIterator
-from src.exceptions import ZeroQuantityProduct
 
 
 class Category(BaseEntity):
@@ -38,10 +38,10 @@ class Category(BaseEntity):
                 Category.product_count += 1
                 print("Продукт добавлен")
             finally:
-                print("Процесс добавления продукта завершон\n")
+                print("Обработка добавления товара завершена\n")
         else:
             raise TypeError(
-                "В категорию можно добавлять только объекты класса Product и его наследников\n"
+                "В категорию можно добавлять только объекты класса Product и его наследников"
             )
 
     @property

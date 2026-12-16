@@ -115,3 +115,8 @@ def test_new_product_keeps_lower_price(product_first):
     assert result is product_first
     assert product_first.quantity == 7  # 5 + 2
     assert product_first.price == 180000.0  # более низкая цена не применилась
+
+
+def test_product_rejects_zero_quantity():
+    with pytest.raises(ValueError, match="Товар с нулевым количеством не может быть добавлен"):
+        Product("Пустой", "Нет в наличии", 100.0, 0)

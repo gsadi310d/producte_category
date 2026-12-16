@@ -1,5 +1,6 @@
 import pytest
 
+from src.exceptions import ZeroQuantityProduct
 from src.order import Order
 from src.product import Smartphone
 
@@ -15,10 +16,18 @@ def test_order_rejects_non_product():
 
 
 def test_order_rejects_non_positive_quantity(phone):
-    with pytest.raises(ValueError):
+    with pytest.raises(ZeroQuantityProduct):
         Order(phone, 0)
 
 
 def test_order_total_price(phone):
     order = Order(phone, 2)
     assert order.total_price == 420000.0  # 210000 * 2
+
+
+def test_order_str(phone):
+    assert str(Order(phone, 2)) == "iPhone 15: 2 шт."
+
+
+def test_order_total_quantity(phone):
+    assert Order(phone, 2).total_quantity() == 2

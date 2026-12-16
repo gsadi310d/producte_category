@@ -1,22 +1,31 @@
 """Класс заказа: один товар, количество и итоговая стоимость."""
 from src.base_class import BaseEntity
+from src.exceptions import ZeroQuantityProduct
 from src.product import Product
 
 
 class Order(BaseEntity):
     """Заказ содержит ровно один товар и его количество."""
 
-    def __init__(self, product: Product, quantity: int) -> None:
+    def __init__(self, product: Product, quantity: int):
         if not isinstance(product, Product):
-            raise TypeError("В заказ можно передать только Product и его наследников")
-        if quantity <= 0:
-            raise ValueError("Количество товара в заказе должно быть положительным")
-
-        self.product = product
-        self.quantity = quantity
+            raise TypeError("В заказ можно добавлять только объекты класса Product и его наследников")
+        try:
+            if quantity <= 0 or product.quantity == 0:
+                raise ZeroQuantityProduct(
+                    "Товар с нулевым количеством не может быть добавлен в заказ"
+                )
+        except ZeroQuantityProduct as error:
+            print(str(error))
+            raise
+        else:
+            self.product = product
+            self.quantity = quantity
+        finally:
+            print("Обработка добавления товара в заказ завершена")
 
     def __str__(self):
-        return f"{self.product.name}: {self.total_quantity()} шт.\n"
+        return f"{self.product.name}: {self.total_quantity()} шт."
 
     def total_quantity(self) -> int:
         """Количество товара в заказе."""

@@ -20,7 +20,7 @@ if __name__ == "__main__":
         print(
             "Возникла ошибка ValueError прерывающая работу программы"
             " при попытке добавить продукт с нулевым количеством")
-    else:
+    else:  # pragma: no cover — недостижимо: конструктор всегда выбрасывает ValueError при quantity=0
         print("Не возникла ошибка ValueError при попытке добавить продукт с нулевым количеством")
 
     product1 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
@@ -39,7 +39,3 @@ if __name__ == "__main__":
     print("\nwork_add_product")
     category1.add_product(Product("POCO M8", "512GB, Желтый", 48000.0, 11))
     print(category1.products_list)
-
-    # print("\nTest_add_product_zero")
-    # category1.add_product(Product("POCO M8", "512GB, Зеленый", 48000.0))
-    # print(category1.products_list)
