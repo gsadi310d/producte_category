@@ -16,7 +16,7 @@ class Order(BaseEntity):
         self.quantity = quantity
 
     def __str__(self):
-        return f"{self.product.name}: {self.total_quantity()} шт."
+        return f"{self.product.name}: {self.total_quantity()} шт.\n"
 
     def total_quantity(self) -> int:
         """Количество товара в заказе."""

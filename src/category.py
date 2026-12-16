@@ -2,6 +2,7 @@
 from src.base_class import BaseEntity
 from src.product import Product
 from src.product_iterator import ProductIterator
+from src.exceptions import ZeroQuantityProduct
 
 
 class Category(BaseEntity):
@@ -27,11 +28,20 @@ class Category(BaseEntity):
 
     def add_product(self, product: Product):
         if isinstance(product, Product):
-            self.__products.append(product)
-            Category.product_count += 1
+            try:
+                if product.quantity == 0:
+                    raise ZeroQuantityProduct("Нельзя добавить продукт с нулевым количеством")
+            except ZeroQuantityProduct as error:
+                print(str(error))
+            else:
+                self.__products.append(product)
+                Category.product_count += 1
+                print("Продукт добавлен")
+            finally:
+                print("Процесс добавления продукта завершон\n")
         else:
             raise TypeError(
-                "В категорию можно добавлять только объекты класса Product и его наследников"
+                "В категорию можно добавлять только объекты класса Product и его наследников\n"
             )
 
     @property

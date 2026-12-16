@@ -16,9 +16,10 @@ if __name__ == "__main__":
 
     try:
         product_invalid = Product("Бракованный товар", "Неверное количество", 1000.0, 0)
-    except ValueError as e:
+    except ValueError:
         print(
-            "Возникла ошибка ValueError прерывающая работу программы при попытке добавить продукт с нулевым количеством")
+            "Возникла ошибка ValueError прерывающая работу программы"
+            " при попытке добавить продукт с нулевым количеством")
     else:
         print("Не возникла ошибка ValueError при попытке добавить продукт с нулевым количеством")
 
@@ -28,7 +29,17 @@ if __name__ == "__main__":
 
     category1 = Category("Смартфоны", "Категория смартфонов", [product1, product2, product3])
 
+    print("\nwork_middle_price()")
     print(category1.middle_price())
 
+    print("\nwork_middle_price_zero()")
     category_empty = Category("Пустая категория", "Категория без продуктов", [])
     print(category_empty.middle_price())
+
+    print("\nwork_add_product")
+    category1.add_product(Product("POCO M8", "512GB, Желтый", 48000.0, 11))
+    print(category1.products_list)
+
+    # print("\nTest_add_product_zero")
+    # category1.add_product(Product("POCO M8", "512GB, Зеленый", 48000.0))
+    # print(category1.products_list)
