@@ -87,3 +87,19 @@ def test_iterator_full_pass(category_first):
 def test_iterator_iter_returns_self(category_second):
     iterator = iter(category_second)
     assert iter(iterator) is iterator
+
+
+def test_add_product_zero_quantity(capsys, category_first, product_first):
+    product_first.quantity = 0  # товар жив, количество обнулено после создания
+    category_first.add_product(product_first)
+    out = capsys.readouterr().out
+    assert "нулевым количеством" in out
+    assert "Обработка добавления товара завершена" in out
+    assert product_first not in category_first.products_list
+
+
+def test_add_product_success(capsys, category_first, product_first):
+    category_first.add_product(product_first)
+    out = capsys.readouterr().out
+    assert "Продукт добавлен" in out
+    assert "Обработка добавления товара завершена" in out

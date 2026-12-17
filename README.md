@@ -38,6 +38,10 @@ make run
 
 ## Тесты и проверки
 
+- 42 теста, покрытие функционального кода — 100% (цель: > 75%)
+- `make test` — pytest с отчётом coverage
+- отчёт coverage в репозитории: `htmlcov/index.html`
+
 ```bash
 make test    # pytest с покрытием
 make lint    # flake8
